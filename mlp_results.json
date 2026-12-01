@@ -1,0 +1,328 @@
+{
+  "config": {
+    "features": "tfidf",
+    "max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.5,
+    "learning_rate": 0.0003,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "loss": "binary_crossentropy",
+    "early_stopping_patience": 2,
+    "validation_fraction": 0.2
+  },
+  "data": {
+    "reviews_after_dedup": 49582,
+    "train": 24791,
+    "test": 24791,
+    "train_positive_share": 0.5018756806905732,
+    "test_positive_share": 0.5018756806905732,
+    "shared_sample": 1000,
+    "mean_words_per_review": 231.35016739945948,
+    "median_words_per_review": 173.0,
+    "cleaning_seconds": 2.3457091520000404
+  },
+  "tuning": [
+    {
+      "hidden1": 128,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_f1": 0.9131305044035228,
+      "epochs": 3,
+      "train_seconds": 19.21059767600002
+    },
+    {
+      "hidden1": 128,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "val_f1": 0.9144342263094762,
+      "epochs": 3,
+      "train_seconds": 19.623061687000018
+    },
+    {
+      "hidden1": 128,
+      "dropout": 0.5,
+      "lr": 0.001,
+      "val_f1": 0.9172358376858176,
+      "epochs": 3,
+      "train_seconds": 19.52926556700004
+    },
+    {
+      "hidden1": 256,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_f1": 0.9108356657337066,
+      "epochs": 3,
+      "train_seconds": 21.947204071999977
+    },
+    {
+      "hidden1": 256,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "val_f1": 0.9142171565686863,
+      "epochs": 3,
+      "train_seconds": 28.724799007
+    },
+    {
+      "hidden1": 256,
+      "dropout": 0.5,
+      "lr": 0.001,
+      "val_f1": 0.9166500099940036,
+      "epochs": 3,
+      "train_seconds": 23.589805581000007
+    },
+    {
+      "hidden1": 512,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "val_f1": 0.9098244906193262,
+      "epochs": 3,
+      "train_seconds": 54.512326289999976
+    },
+    {
+      "hidden1": 512,
+      "dropout": 0.3,
+      "lr": 0.001,
+      "val_f1": 0.9105560032232071,
+      "epochs": 3,
+      "train_seconds": 51.667701085999965
+    },
+    {
+      "hidden1": 512,
+      "dropout": 0.5,
+      "lr": 0.001,
+      "val_f1": 0.9139311449159327,
+      "epochs": 3,
+      "train_seconds": 44.308017930999995
+    },
+    {
+      "hidden1": 128,
+      "dropout": 0.5,
+      "lr": 0.0003,
+      "val_f1": 0.9181034482758621,
+      "epochs": 4,
+      "train_seconds": 19.250156081
+    }
+  ],
+  "training": {
+    "seconds": 22.048986205999995,
+    "vectorizer_fit_seconds": 9.152954899000008,
+    "epochs_run": 4,
+    "best_epoch": 2,
+    "history": {
+      "accuracy": [
+        0.8261395692825317,
+        0.9210367202758789,
+        0.9510387182235718,
+        0.9684852957725525
+      ],
+      "auc": [
+        0.9016962647438049,
+        0.974714457988739,
+        0.9879465103149414,
+        0.9939708113670349
+      ],
+      "loss": [
+        0.4570523202419281,
+        0.20701351761817932,
+        0.14113633334636688,
+        0.10001466423273087
+      ],
+      "val_accuracy": [
+        0.9144988656044006,
+        0.9157088398933411,
+        0.9098608493804932,
+        0.9072393774986267
+      ],
+      "val_auc": [
+        0.9714715480804443,
+        0.9736628532409668,
+        0.9710590839385986,
+        0.9684805274009705
+      ],
+      "val_loss": [
+        0.23342271149158478,
+        0.2119869440793991,
+        0.22494859993457794,
+        0.24023056030273438
+      ]
+    },
+    "parameters": 1288449
+  },
+  "test_full": {
+    "accuracy": 0.9015368480496955,
+    "precision": 0.8811647229209544,
+    "recall": 0.9291110753898087,
+    "f1": 0.9045029537185556,
+    "roc_auc": 0.9648170832770948,
+    "confusion": {
+      "tn": 10790,
+      "fp": 1559,
+      "fn": 882,
+      "tp": 11560
+    }
+  },
+  "test_shared_sample": {
+    "accuracy": 0.894,
+    "precision": 0.8728971962616823,
+    "recall": 0.9247524752475248,
+    "f1": 0.8980769230769231,
+    "roc_auc": 0.9632083208320833,
+    "confusion": {
+      "tn": 427,
+      "fp": 68,
+      "fn": 38,
+      "tp": 467
+    }
+  },
+  "timing": {
+    "latency_ms_median": 3.9611839999906806,
+    "latency_ms_p95": 5.617856349994098,
+    "batch_seconds": 0.3285449930000368,
+    "throughput_reviews_per_s": 3043.723146923405,
+    "n_reviews_timed": 1000
+  },
+  "ablations": [
+    {
+      "accuracy": 0.8968577306280505,
+      "precision": 0.8864649307999062,
+      "recall": 0.9111879119112682,
+      "f1": 0.898656414727914,
+      "roc_auc": 0.9593991576417046,
+      "confusion": {
+        "tn": 10897,
+        "fp": 1452,
+        "fn": 1105,
+        "tp": 11337
+      },
+      "name": "Binary bag-of-words instead of TF-IDF",
+      "train_seconds": 14.645444021000003,
+      "epochs": 4
+    },
+    {
+      "accuracy": 0.8956476140534871,
+      "precision": 0.874117379090426,
+      "recall": 0.9253335476611477,
+      "f1": 0.8989966032873932,
+      "roc_auc": 0.962332707770859,
+      "confusion": {
+        "tn": 10691,
+        "fp": 1658,
+        "fn": 929,
+        "tp": 11513
+      },
+      "name": "Unigrams only (no bigrams)",
+      "train_seconds": 22.562615597000104,
+      "epochs": 4
+    },
+    {
+      "accuracy": 0.8771328304626679,
+      "precision": 0.8717360341826238,
+      "recall": 0.8854685741842148,
+      "f1": 0.878548644338118,
+      "roc_auc": 0.9483717592393304,
+      "confusion": {
+        "tn": 10728,
+        "fp": 1621,
+        "fn": 1425,
+        "tp": 11017
+      },
+      "name": "2,000 features instead of 10,000",
+      "train_seconds": 16.550698220999948,
+      "epochs": 6
+    },
+    {
+      "accuracy": 0.9033116856923884,
+      "precision": 0.9004864045929352,
+      "recall": 0.9076515029737984,
+      "f1": 0.9040547572349198,
+      "roc_auc": 0.9647043470463174,
+      "confusion": {
+        "tn": 11101,
+        "fp": 1248,
+        "fn": 1149,
+        "tp": 11293
+      },
+      "name": "One hidden layer (no 64-unit layer)",
+      "train_seconds": 55.601614068,
+      "epochs": 9
+    },
+    {
+      "accuracy": 0.8972207656004195,
+      "precision": 0.8734148550724637,
+      "recall": 0.9299951776241762,
+      "f1": 0.9008174386920981,
+      "roc_auc": 0.9631334822355389,
+      "confusion": {
+        "tn": 10672,
+        "fp": 1677,
+        "fn": 871,
+        "tp": 11571
+      },
+      "name": "No dropout",
+      "train_seconds": 17.147971292999955,
+      "epochs": 4
+    },
+    {
+      "accuracy": 0.8727764107942398,
+      "precision": 0.8650943396226415,
+      "recall": 0.8844237260890532,
+      "f1": 0.874652253397981,
+      "roc_auc": 0.9447815448912528,
+      "confusion": {
+        "tn": 10633,
+        "fp": 1716,
+        "fn": 1438,
+        "tp": 11004
+      },
+      "name": "Baseline: Multinomial Naive Bayes (course project 1 style)",
+      "train_seconds": 0.01993694299994786,
+      "epochs": null
+    },
+    {
+      "accuracy": 0.9019805574603686,
+      "precision": 0.8978699729772691,
+      "recall": 0.9079729946953866,
+      "f1": 0.9028932225063938,
+      "roc_auc": 0.9634765332195724,
+      "confusion": {
+        "tn": 11064,
+        "fp": 1285,
+        "fn": 1145,
+        "tp": 11297
+      },
+      "name": "Baseline: Logistic regression",
+      "train_seconds": 0.34811668200006807,
+      "epochs": null
+    }
+  ],
+  "probes": [
+    {
+      "text": "I absolutely loved this movie! It was fantastic.",
+      "p_positive": 0.9864071607589722
+    },
+    {
+      "text": "It was a terrible film. I hated it.",
+      "p_positive": 0.015189113095402718
+    },
+    {
+      "text": "Not bad at all, actually.",
+      "p_positive": 0.04376491904258728
+    },
+    {
+      "text": "I expected to hate it, but it won me over completely.",
+      "p_positive": 0.5443880558013916
+    },
+    {
+      "text": "Oh great, another two hours of my life I will never get back.",
+      "p_positive": 0.08764784038066864
+    }
+  ]
+}
